@@ -27,7 +27,17 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           version=$(./mvnw -q -DforceStdout help:evaluate -Dexpression=project.version)
-          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && "$TAG" == "v$version" ]]
+          if [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            if [[ "$TAG" == "v$version" ]]; then
+              exit 0
+            else
+              echo "Error: TAG '$TAG' does not match the project version '$version'. Expected tag: v$version"
+              exit 1
+            fi
+          else
+            echo "Error: TAG '$TAG' is not a well-formed semantic version tag. Expected format: vMAJOR.MINOR.PATCH"
+            exit 1
+          fi
       - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac
       - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f
       - name: Verify the upstream release and record the paired images
