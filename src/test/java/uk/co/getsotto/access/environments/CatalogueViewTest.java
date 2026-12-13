@@ -338,7 +338,7 @@ class CatalogueViewTest {
     void editFormsForSameLabelShowTheMatchingEnvironmentId() throws Exception {
         var entries = List.of(new EnvironmentCatalogue.Environment("payments-test", "Payments"),
                 new EnvironmentCatalogue.Environment("payments-live", "Payments"));
-        doReturn(new EnvironmentCatalogue.Page(entries, true, false, true)).when(catalogue).list(owner, ORG, 1, "");
+        doReturn(new EnvironmentCatalogue.Page(entries, true, true, true, false, true)).when(catalogue).list(owner, ORG, 1, "");
         for (var entry : entries) {
             doReturn(new EnvironmentCatalogue.PublishedLabel(entry.label(), 1))
                     .when(catalogue).labelForEdit(owner, ORG, entry.id());
