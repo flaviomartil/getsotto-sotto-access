@@ -16,7 +16,7 @@ fi
 # Keep CDPATH search output out of the absolute paths captured below.
 unset CDPATH
 
-sotto_revision=eb9a874ed16f046f1ac31e74bd1af9e5003a3f5a
+sotto_revision=446d59dcd0d0a4f6422815af281cdde813ca5ae2
 postgres_image=postgres@sha256:07abc3f43c9395b0bdbbab36bc25ddb0e8d83cd4fcafb5fb7d6abe14ff156dd8
 access_checkout=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
 contract="$access_checkout/contracts/sotto"
