@@ -9,6 +9,8 @@
 <body>
 <main>
     <a th:href="@{/orgs/{org}/connection(org=${org})}">Organisation connection</a>
+    <a th:href="@{/orgs/{org}/notifications(org=${org})}">Notifications</a>
+    <a th:href="@{/orgs/{org}/dashboard(org=${org})}">Organisation dashboard</a>
     <h1>Requestable environments</h1>
     <a th:href="@{/orgs/{org}/my-requests(org=${org})}">My requests</a>
     <p th:if="${unpublished}" role="status">Environment unpublished. All outstanding requests have been closed.</p>
@@ -30,6 +32,9 @@
             <a th:if="${catalogue.canRelabel}"
                th:href="@{${navigation.path('/orgs/{org}/environments/{id}/edit-label', org, entry.id)}}"
                th:aria-label="|Edit label for ${entry.label} (${entry.id})|">Edit label</a>
+            <a th:if="${catalogue.canRelabel}"
+               th:href="@{${navigation.path('/orgs/{org}/environments/{id}/review-policy', org, entry.id)}}"
+               th:aria-label="|Edit review policy for ${entry.label} (${entry.id})|">Edit review policy</a>
             <a th:if="${catalogue.canUnpublish}"
                th:href="@{${navigation.path('/orgs/{org}/environments/{id}/unpublish', org, entry.id)}}"
                th:aria-label="|Unpublish ${entry.label} (${entry.id})|">Unpublish</a>

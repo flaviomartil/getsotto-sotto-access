@@ -24,10 +24,28 @@ class LoginBoundaryTest {
 
     @Test
     void permitsLocalMyRequestsReturnsWithPagination() {
+        assertThat(LoginBoundary.allowed("/orgs/test-org/dashboard")).isTrue();
+        assertThat(LoginBoundary.allowed("/orgs/test-org/dashboard?page=2")).isFalse();
         assertThat(LoginBoundary.allowed("/orgs/test-org/my-requests")).isTrue();
         assertThat(LoginBoundary.allowed("/orgs/test-org/my-requests/completed?page=2")).isTrue();
         assertThat(LoginBoundary.allowed("/orgs/test-org/my-requests/completed?page=0")).isFalse();
         assertThat(LoginBoundary.allowed("/orgs/test-org/my-requests/other")).isFalse();
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {ENVIRONMENT + "/renewals", QUEUE + "/renewals", "/renewals/12345678-1234-1234-1234-123456789abc"})
+    void signInReturnsToRenewalPages(String path) throws Exception {
+        var request = new MockHttpServletRequest("GET", path);
+        request.addParameter("page", "2");
+        var response = new MockHttpServletResponse();
+
+        LoginBoundary.startSignIn(request, response);
+
+        assertThat(response.getStatus()).isEqualTo(302);
+        assertThat(URLDecoder.decode(response.getRedirectedUrl(), StandardCharsets.UTF_8))
+                .isEqualTo("/oauth2/authorization/sotto?returnTo=" + path + "?page=2");
+        assertThat(LoginBoundary.allowed(path + "?page=2")).isTrue();
+        assertThat(LoginBoundary.allowed(path + "/actions")).isFalse();
     }
 
     @Test

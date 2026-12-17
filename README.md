@@ -34,7 +34,7 @@ curl --fail http://localhost:8080/actuator/health
 
 The Compose service uses development credentials and keeps its database in a named volume. Use `docker compose stop postgres` to stop it and retain the data.
 
-The build produces an executable Spring Boot JAR. Run it with `java -jar target/sotto-access-0.1.0.jar` and the same datasource variables.
+The build produces an executable Spring Boot JAR. Run it with `java -jar target/sotto-access-0.2.0.jar` and the same datasource variables.
 
 See [the contribution guide](CONTRIBUTING.md) for test conventions and [database setup](docs/database.md) for a separate Access role and database on an existing PostgreSQL server.
 
@@ -234,6 +234,16 @@ Restore Access into a fresh database with the guarded import. Each organisation
 stays unavailable until Access checks its status with Sotto and removes expired
 history. The self hosted recovery procedure supports backups up to 30 days old.
 [Backup and restore runbook](docs/backup-restore.md)
+
+## Organisation dashboard
+
+Open **Organisation dashboard** from the catalogue to see your pending requests and approvals awaiting a grant. Owners and admins who can review also see their review queue totals and recent request activity. **Grant confirmed** records an observed Sotto grant in request history.
+
+## Request notifications
+
+Open **Notifications** from an organisation’s catalogue, review queue or **My requests** and turn on in-app notices for that organisation. Eligible reviewers see new requests that still need review. Requesters see their own approval and decline decisions. Each notice links to the protected request. Turning notifications off clears the preference, and a later opt-in starts a new inbox. After a backup restore, turn notifications on again for each restored organisation.
+
+Opted-in reviewers also see one grant reminder digest for their organisation’s current UTC day. It covers approvals awaiting a grant for at least 24 hours whose current reconciliation check succeeded. Open **Awaiting grant** to follow up with a Sotto environment key holder. Operators can change the wait with `access.grant-reminders.initial-wait` or pause the digest with `access.grant-reminders.enabled=false`.
 
 ## Cloud pilot policy
 
